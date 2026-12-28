@@ -28,9 +28,9 @@ title: 文章
         <li>
           <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
           <div class="post-meta">
-            {{ post.date | date: "%Y-%m-%d" }}
+            {{ post.date | date: "%Y.%m.%d" }}
             {% for tag in post.tags %}
-              <span data-tag="{{ tag | escape }}">#{{ tag | escape }}</span>
+              <a data-tag="{{ tag | escape }}" href="?tag={{ tag | url_encode }}">#{{ tag | escape }}</a>
             {% endfor %}
           </div>
         </li>
@@ -53,6 +53,20 @@ title: 文章
     }
   }
   filter.parentElement.hidden = false;
-  filter.addEventListener('change', filterPosts);
-  window.addEventListener('pageshow', filterPosts);
+  function restoreFilter() {
+    const tag = new URLSearchParams(location.search).get('tag');
+    filter.value = Array.from(filter.options).some(option => option.value === tag) ? tag : '';
+    filterPosts();
+  }
+
+  filter.addEventListener('change', () => {
+    const url = new URL(location.href);
+    url.hash = '';
+    if (filter.value) url.searchParams.set('tag', filter.value);
+    else url.searchParams.delete('tag');
+    history.replaceState(null, '', url);
+    filterPosts();
+  });
+  window.addEventListener('pageshow', restoreFilter);
+  restoreFilter();
 </script>

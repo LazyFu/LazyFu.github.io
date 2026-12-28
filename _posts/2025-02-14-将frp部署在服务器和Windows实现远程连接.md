@@ -4,7 +4,7 @@ title:  "将frp部署在服务器和Windows实现远程连接"
 date:   2025-02-14 14:48:32 +0800
 categories: blog update
 section: 部署与运维
-tags: [frp, Windows, 远程桌面]
+tags: [frp, Windows]
 ---
 
 ## 服务器端

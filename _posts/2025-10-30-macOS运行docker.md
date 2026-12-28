@@ -4,7 +4,7 @@ title:  "macOS运行docker"
 date:   2025-10-30 12:30 +0800
 categories: blog update
 section: 部署与运维
-tags: [macOS, Docker, Colima]
+tags: [Docker]
 ---
 
 macOS需要借助colima创建VM来运行docker daemon，进而运行docker。

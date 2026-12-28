@@ -1,6 +1,6 @@
 ---
-# Feel free to add content and custom Front Matter to this file.
-# To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-
 layout: home
+lang: zh-CN
+tagline: "" # 在这里写一句话，留空时保留一行高度
+post_limit: 8
 ---
