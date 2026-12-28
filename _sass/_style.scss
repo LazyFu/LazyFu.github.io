@@ -1,5 +1,4 @@
-$accent: #863636;
-$muted: #666;
+@import "theme";
 
 .blog {
   max-width: 600px;
@@ -18,14 +17,14 @@ $muted: #666;
   }
 
   footer, .post-meta, .tagline, .blog-home time {
-    color: $muted;
+    color: var(--muted);
     font-size: 14px;
   }
 
   footer {
     margin-top: 48px;
     padding: 20px 0 28px;
-    border-top: 1px solid $grey-color-light;
+    border-top: 1px solid var(--line);
 
     span { margin-right: auto; }
   }
@@ -44,12 +43,13 @@ $muted: #666;
   nav {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: clamp(16px, 5vw, 32px);
   }
 
   [aria-current] {
     text-decoration: underline;
-    text-decoration-color: $accent;
+    text-decoration-color: var(--accent);
     text-underline-offset: 6px;
   }
 
@@ -75,7 +75,7 @@ $muted: #666;
   a { font-size: 14px; }
 }
 
-.blog .posts-heading a, .blog .post-content a { color: $accent; }
+.blog .posts-heading a, .blog .post-content a { color: var(--accent); }
 .blog-home ul, .archive-group ul { list-style: none; margin: 0; }
 .blog-home li { padding: 12px 0; }
 .blog-home time { white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -92,8 +92,8 @@ $muted: #666;
 // Only the outer code block paints a background, including Rouge output.
 .blog .post-content {
   pre, code {
-    background-color: #f6f6f6;
-    border-color: #e8e8e8;
+    background-color: var(--code);
+    border-color: var(--line);
     border-radius: 4px;
   }
 
@@ -124,18 +124,18 @@ $muted: #666;
     font: inherit;
     color: inherit;
     background: transparent;
-    border: 1px solid #bbb;
+    border: 1px solid var(--control);
     border-radius: 4px;
   }
 
   input { flex: 1 1 240px; }
-  [role="status"]:not(:empty) { width: 100%; color: $muted; font-size: 14px; }
+  [role="status"]:not(:empty) { width: 100%; color: var(--muted); font-size: 14px; }
 }
 
 .archive-group {
   margin-top: 2em;
 
-  h2 { border-bottom: 1px solid $grey-color-light; }
+  h2 { border-bottom: 1px solid var(--line); }
   li { margin-bottom: 1em; }
   [data-tag] { display: inline-block; margin-left: .5em; }
 }
@@ -148,13 +148,13 @@ $muted: #666;
   gap: 4px 14px;
 }
 
-.blog .post-meta a:hover, .blog .post-toc a:hover { color: $accent; }
+.blog .post-meta a:hover, .blog .post-toc a:hover { color: var(--accent); }
 
 .post-toc {
   margin: 0 0 24px;
   font-size: 15px;
 
-  summary { cursor: pointer; color: $muted; }
+  summary { cursor: pointer; color: var(--muted); }
   ol { margin: 6px 0 0 1.6em; }
   li { margin: 4px 0; }
 }
@@ -177,9 +177,9 @@ $muted: #666;
 
 .search-snippet:not(:empty) {
   margin: 4px 0;
-  color: #555;
+  color: var(--snippet);
   font-size: 14px;
   line-height: 1.65;
 
-  mark { background: #ffedb5; color: inherit; }
+  mark { background: var(--mark); color: inherit; }
 }

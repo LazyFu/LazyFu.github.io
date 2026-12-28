@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+  --paper: #fdfdfd;
+  --ink: #111;
+  --muted: #666;
+  --accent: #863636;
+  --line: #e8e8e8;
+  --control: #bbb;
+  --code: #f6f6f6;
+  --snippet: #555;
+  --mark: #ffedb5;
+}
+
+@mixin dark-theme {
+  color-scheme: dark;
+  --paper: #1b1c1e;
+  --ink: #e4e3e1;
+  --muted: #abaeb4;
+  --accent: #efa6a1;
+  --line: #383a3f;
+  --control: #70737b;
+  --code: #242629;
+  --snippet: #c6c8cc;
+  --mark: #624918;
+
+  // Rouge's default token colors are designed for a white background.
+  .highlight {
+    span { color: inherit; }
+    .c, .cm, .cp, .c1, .cs, .gh, .go, .gp, .gu { color: #a4abb3; }
+    .k, .kc, .kd, .kp, .kr, .kt, .nt, .ow { color: #efaaa5; }
+    .s, .sb, .sc, .sd, .s1, .s2, .se, .sh, .si, .sx, .sr, .ss { color: #b6d8ad; }
+    .m, .mf, .mh, .mi, .mo, .il, .no, .ni { color: #ecc28f; }
+    .na, .nb, .nc, .nf, .nv, .vc, .vg, .vi, .bp { color: #a9ccef; }
+    .err, .gd, .gd .x, .ne, .gr, .gt { color: #ffc3bf; background: #492c30; }
+    .gi, .gi .x { color: #b6e6bc; background: #203d30; }
+  }
+}
+
+:root[data-theme="dark"] { @include dark-theme; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { @include dark-theme; }
+}
+
+body { background-color: var(--paper); color: var(--ink); }
+blockquote { color: var(--muted); border-color: var(--line); }
+table {
+  color: inherit;
+  &, th, td { border-color: var(--line); }
+  th, tr:nth-child(even) { background: var(--code); }
+}
+hr { border: 0; border-top: 1px solid var(--line); }
+input::placeholder { color: var(--muted); opacity: 1; }
+
+#theme-toggle {
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 3px;
+  cursor: pointer;
+
+  svg { display: block; }
+  &:hover { color: var(--accent); }
+  &[aria-pressed="true"] .moon, &[aria-pressed="false"] .sun { display: none; }
+}
