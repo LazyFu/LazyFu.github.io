@@ -1,4 +1,13 @@
 {
+	"Jekyll Image": {
+		"scope": "markdown",
+		"prefix": "jekyll-img",
+		"body": [
+			"![${1:图片描述}](/assets/images/${2:example.png}){:width=\"${3:80%}\"}",
+			"$0"
+		],
+		"description": "插入居中图片，可设置宽度并点击放大"
+	},
 	"Jekyll Post Front Matter": {
 		"prefix": "jekyll-post",
 		"body": [

@@ -24,4 +24,17 @@ layout: default
 
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>
+<dialog class="image-preview" aria-label="图片预览">
+  <span class="image-count" aria-live="polite"></span>
+  <button class="image-close" type="button" aria-label="关闭预览">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>
+  </button>
+  <button class="image-prev" type="button" aria-label="上一张">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4L8 12L16 20"/></svg>
+  </button>
+  <button class="image-next" type="button" aria-label="下一张">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L16 12L8 20"/></svg>
+  </button>
+  <div class="image-viewport"></div>
+</dialog>
 <script defer src="{{ '/assets/post.js' | relative_url }}"></script>
