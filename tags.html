@@ -11,14 +11,16 @@ title: 文章
   {% endfor %}
 </nav>
 
-<label hidden id="tag-filter">按标签筛选
-  <select>
+<div class="archive-search" role="search" hidden>
+  <input type="search" aria-label="搜索文章" placeholder="搜索标题、正文、分类或标签">
+  <select aria-label="按标签筛选">
     <option value="">全部标签（{{ site.posts.size }} 篇）</option>
     {% for tag in tags %}
       <option value="{{ tag[0] | escape }}">{{ tag[0] | escape }}（{{ tag[1].size }}）</option>
     {% endfor %}
   </select>
-</label>
+  <div role="status"></div>
+</div>
 
 {% for section in sections %}
   <section class="archive-group" id="{{ section.name | slugify }}">
@@ -33,40 +35,11 @@ title: 文章
               <a data-tag="{{ tag | escape }}" href="?tag={{ tag | url_encode }}">#{{ tag | escape }}</a>
             {% endfor %}
           </div>
+          <template>{{ post.content | strip_html | normalize_whitespace | escape_once }}</template>
         </li>
       {% endfor %}
     </ul>
   </section>
 {% endfor %}
 
-<script>
-  const filter = document.querySelector('#tag-filter select');
-  const navigation = document.querySelector('.archive-nav');
-  function filterPosts() {
-    navigation.hidden = !!filter.value;
-    for (const group of document.querySelectorAll('.archive-group')) {
-      for (const row of group.querySelectorAll('li')) {
-        const tags = Array.from(row.querySelectorAll('[data-tag]'), el => el.dataset.tag);
-        row.hidden = !!filter.value && !tags.includes(filter.value);
-      }
-      group.hidden = !group.querySelector('li:not([hidden])');
-    }
-  }
-  filter.parentElement.hidden = false;
-  function restoreFilter() {
-    const tag = new URLSearchParams(location.search).get('tag');
-    filter.value = Array.from(filter.options).some(option => option.value === tag) ? tag : '';
-    filterPosts();
-  }
-
-  filter.addEventListener('change', () => {
-    const url = new URL(location.href);
-    url.hash = '';
-    if (filter.value) url.searchParams.set('tag', filter.value);
-    else url.searchParams.delete('tag');
-    history.replaceState(null, '', url);
-    filterPosts();
-  });
-  window.addEventListener('pageshow', restoreFilter);
-  restoreFilter();
-</script>
+<script src="{{ '/assets/archive.js' | relative_url }}" defer></script>

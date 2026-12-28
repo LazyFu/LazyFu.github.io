@@ -89,15 +89,47 @@ $muted: #666;
   table { display: block; overflow-x: auto; }
 }
 
+// Only the outer code block paints a background, including Rouge output.
+.blog .post-content {
+  pre, code {
+    background-color: #f6f6f6;
+    border-color: #e8e8e8;
+    border-radius: 4px;
+  }
+
+  pre {
+    padding: 12px 16px;
+    line-height: 1.6;
+  }
+
+  div.highlight, figure.highlight, pre code {
+    background-color: transparent;
+  }
+}
+
 .archive-nav a {
   display: inline-block;
   margin: 0 1em .5em 0;
 }
 
-#tag-filter select {
-  margin: 1em 0 0 .5em;
-  padding: .3em;
-  font: inherit;
+.archive-search:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+
+  input, select {
+    min-width: 0;
+    padding: 7px 10px;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+  }
+
+  input { flex: 1 1 240px; }
+  [role="status"]:not(:empty) { width: 100%; color: $muted; font-size: 14px; }
 }
 
 .archive-group {
@@ -141,4 +173,13 @@ $muted: #666;
   .e-content :hover > .heading-anchor,
   .e-content :target > .heading-anchor,
   .heading-anchor:focus { opacity: 1; }
+}
+
+.search-snippet:not(:empty) {
+  margin: 4px 0;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.65;
+
+  mark { background: #ffedb5; color: inherit; }
 }
