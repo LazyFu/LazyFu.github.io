@@ -3,7 +3,8 @@ layout: post
 title: "ArchLinux后续"
 date: 2025-09-12 22:12:37 +0800
 categories: blog update
-tags: 操作系统
+section: Linux 与系统
+tags: [Linux, Arch Linux]
 ---
 
 ## 连接网络

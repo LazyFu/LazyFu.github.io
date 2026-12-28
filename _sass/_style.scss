@@ -7,3 +7,31 @@
   // Positioning context for the mobile navigation icon
   position: relative;
 }
+
+.archive-nav a {
+  display: inline-block;
+  margin: 0 1em .5em 0;
+}
+
+#tag-filter select {
+  margin: 1em 0 0 .5em;
+  padding: .3em;
+  font: inherit;
+}
+
+.archive-group {
+  margin-top: 2em;
+
+  h2 {
+    font-size: 1.4em;
+    border-bottom: 1px solid $grey-color-light;
+  }
+
+  ul {
+    list-style: none;
+    margin-left: 0;
+  }
+
+  li { margin-bottom: 1em; }
+  [data-tag] { display: inline-block; margin-left: .5em; }
+}
