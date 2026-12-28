@@ -1,6 +1,10 @@
 @import "theme";
 
 .blog {
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-synthesis: none;
+  text-autospace: normal;
   max-width: 600px;
   margin: 0 auto;
   padding: 0 20px;
@@ -81,20 +85,55 @@
 .blog-home time { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .post-content {
-  h1, h2, h3, h4 { font-weight: 500; line-height: 1.5; }
+  font-size: 1rem;
+  line-height: 1.8;
+
+  p, ul, ol, blockquote, pre { margin-bottom: 1em; }
+  li + li { margin-top: .25em; }
+  h1, h2, h3, h4, h5, h6 {
+    margin: 1.6em 0 .6em;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: normal;
+  }
+  > :first-child { margin-top: 0; }
   h1 { font-size: 22px; }
   h2 { font-size: 20px; }
   h3 { font-size: 18px; }
   h4 { font-size: 16px; }
   table { display: block; overflow-x: auto; }
+
+  blockquote {
+    font: inherit;
+    letter-spacing: normal;
+    border-left-width: 3px;
+    padding-left: 1em;
+  }
+  blockquote > :last-child { margin-bottom: 0; }
 }
 
 // Only the outer code block paints a background, including Rouge output.
 .blog .post-content {
   pre, code {
+    font-family: "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: .9em;
+    font-variant-ligatures: none;
+    text-autospace: no-autospace;
     background-color: var(--code);
     border-color: var(--line);
     border-radius: 4px;
+  }
+
+  code {
+    margin-inline: .15em;
+    padding: .08em .32em;
+    line-height: inherit;
+  }
+
+  pre code {
+    font-size: inherit;
+    margin: 0;
+    padding: 0;
   }
 
   pre {
