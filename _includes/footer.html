@@ -1,5 +1,8 @@
 <footer>
-  <span>© {{ site.time | date: "%Y" }} {{ site.github_username | escape }}</span>
+  <span>© <time id="copyright-year">{{ site.time | date: "%Y" }}</time> {{ site.github_username | escape }}</span>
   <a href="https://github.com/{{ site.github_username }}">GitHub</a>
   <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
 </footer>
+<script>
+  document.getElementById('copyright-year').textContent = new Date().getFullYear();
+</script>

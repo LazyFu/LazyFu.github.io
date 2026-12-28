@@ -1,0 +1,63 @@
+.e-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1em auto;
+
+  &[role="button"] { cursor: zoom-in; }
+}
+
+.image-preview {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  max-width: 100vw;
+  max-height: 100vh;
+
+  &::backdrop { background: rgba(0, 0, 0, .8); }
+
+  button, .image-count {
+    position: fixed;
+    z-index: 1;
+    color: inherit;
+    background: rgba(0, 0, 0, .55);
+  }
+
+  .image-count {
+    top: 16px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 14px;
+    pointer-events: none;
+  }
+
+  button {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    padding: 11px;
+    cursor: pointer;
+    &:hover { background: rgba(0, 0, 0, .8); }
+    svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  }
+
+  .image-close { top: 10px; right: 12px; }
+  .image-prev, .image-next { top: 50%; transform: translateY(-50%); }
+  .image-prev { left: 12px; }
+  .image-next { right: 12px; }
+}
+
+.image-viewport {
+  display: flex;
+  width: 94vw;
+  height: 96vh;
+  height: 96dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  img { flex: none; max-width: none; height: auto; margin: auto; cursor: grab; user-select: none; }
+  img:active { cursor: grabbing; }
+}

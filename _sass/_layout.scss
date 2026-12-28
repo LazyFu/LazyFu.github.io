@@ -1,0 +1,71 @@
+.blog {
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-synthesis: none;
+  text-autospace: normal;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px;
+
+  main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  a, a:visited { color: inherit; }
+  a:hover { text-underline-offset: 4px; }
+
+  footer, .posts-heading, .blog-home li, .masthead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  footer, .post-meta, .tagline, .blog-home time {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  footer {
+    margin-top: 48px;
+    padding: 20px 0 28px;
+    border-top: 1px solid var(--line);
+
+    span { margin-right: auto; }
+  }
+}
+
+.masthead {
+  margin: 48px 0;
+  flex-wrap: wrap;
+
+  .brand {
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(16px, 5vw, 32px);
+  }
+
+  [aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 6px;
+  }
+
+  &.masthead-home {
+    display: block;
+    text-align: center;
+  }
+
+  .tagline { min-height: 1.5em; margin-top: 6px; }
+}
+
+.posts-heading h2, .post-title {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.5;
+}

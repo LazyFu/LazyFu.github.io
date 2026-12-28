@@ -29,15 +29,16 @@ url: "https://lazyfu.me" # the base hostname & protocol for your site, e.g. http
 github_username: LazyFu
 
 # Build settings
-theme: minima
+theme: null # Disable the GitHub Pages default theme.
 markdown: kramdown
 kramdown:
   syntax_highlighter: rouge
-sass: 
+sass:
   style: compressed
   sass_dir: _sass
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
   - jekyll-sitemap
 
 # Exclude from processing.

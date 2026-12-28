@@ -1,0 +1,99 @@
+.post-header, .post-content { margin-bottom: 30px; }
+.blog .post-content a { color: var(--accent); }
+
+.post-content {
+  font-size: 1rem;
+  line-height: 1.8;
+
+  p, ul, ol, blockquote, pre { margin-bottom: 1em; }
+  li + li { margin-top: .25em; }
+  h1, h2, h3, h4, h5, h6 {
+    margin: 1.6em 0 .6em;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: normal;
+  }
+  > :first-child { margin-top: 0; }
+  h1 { font-size: 22px; }
+  h2 { font-size: 20px; }
+  h3 { font-size: 18px; }
+  h4 { font-size: 16px; }
+  table { display: block; overflow-x: auto; }
+
+  blockquote {
+    font: inherit;
+    letter-spacing: normal;
+    border-left: 3px solid var(--line);
+    padding-left: 1em;
+  }
+  blockquote > :last-child { margin-bottom: 0; }
+}
+
+// Only the outer code block paints a background, including Rouge output.
+.blog .post-content {
+  pre, code {
+    font-family: "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: .9em;
+    font-variant-ligatures: none;
+    text-autospace: no-autospace;
+    background-color: var(--code);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+
+  code {
+    margin-inline: .15em;
+    padding: .08em .32em;
+    line-height: inherit;
+  }
+
+  pre code {
+    border: 0;
+    font-size: inherit;
+    margin: 0;
+    padding: 0;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: 12px 16px;
+    line-height: 1.6;
+  }
+
+  div.highlight, figure.highlight, pre code {
+    background-color: transparent;
+  }
+}
+
+.post-header .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.blog .post-meta a:hover, .blog .post-toc a:hover { color: var(--accent); }
+
+.post-toc {
+  margin: 0 0 24px;
+  font-size: 15px;
+
+  summary { cursor: pointer; color: var(--muted); }
+  ol { margin: 6px 0 0 1.6em; }
+  li { margin: 4px 0; }
+}
+
+.e-content [id] { scroll-margin-top: 20px; }
+
+.blog .heading-anchor {
+  margin-left: .5em;
+  font-size: .8em;
+  font-weight: normal;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .heading-anchor { opacity: 0; }
+  .e-content :hover > .heading-anchor,
+  .e-content :target > .heading-anchor,
+  .heading-anchor:focus { opacity: 1; }
+}

@@ -23,17 +23,7 @@
   --snippet: #c6c8cc;
   --mark: #624918;
 
-  // Rouge's default token colors are designed for a white background.
-  .highlight {
-    span { color: inherit; }
-    .c, .cm, .cp, .c1, .cs, .gh, .go, .gp, .gu { color: #a4abb3; }
-    .k, .kc, .kd, .kp, .kr, .kt, .nt, .ow { color: #efaaa5; }
-    .s, .sb, .sc, .sd, .s1, .s2, .se, .sh, .si, .sx, .sr, .ss { color: #b6d8ad; }
-    .m, .mf, .mh, .mi, .mo, .il, .no, .ni { color: #ecc28f; }
-    .na, .nb, .nc, .nf, .nv, .vc, .vg, .vi, .bp { color: #a9ccef; }
-    .err, .gd, .gd .x, .ne, .gr, .gt { color: #ffc3bf; background: #492c30; }
-    .gi, .gi .x { color: #b6e6bc; background: #203d30; }
-  }
+  @include dark-highlight;
 }
 
 :root[data-theme="dark"] { @include dark-theme; }
