@@ -28,13 +28,16 @@ title: 文章
     <ul>
       {% for post in section.items %}
         <li>
-          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-          <div class="post-meta">
-            {{ post.date | date: "%Y.%m.%d" }}
+          <a class="archive-entry" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }}">
+            <span class="entry-title">{{ post.title | escape }}</span>
+            <span class="search-snippet"></span>
+            <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+          </a>
+          <span class="post-meta">
             {% for tag in post.tags %}
               <a data-tag="{{ tag | escape }}" href="?tag={{ tag | url_encode }}">#{{ tag | escape }}</a>
             {% endfor %}
-          </div>
+          </span>
           <template>{{ post.content | strip_html | normalize_whitespace | escape_once }}</template>
         </li>
       {% endfor %}

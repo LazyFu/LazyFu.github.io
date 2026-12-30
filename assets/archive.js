@@ -10,9 +10,7 @@ const groups = Array.from(document.querySelectorAll('.archive-group'), group => 
     const tags = Array.from(row.querySelectorAll('[data-tag]'), link => link.dataset.tag);
     const body = row.querySelector('template').content.textContent;
     const text = [section, row.textContent, body].join(' ').toLowerCase();
-    const snippet = document.createElement('div');
-    snippet.className = 'search-snippet';
-    row.querySelector('.post-meta').before(snippet);
+    const snippet = row.querySelector('.search-snippet');
     return { row, tags, text, body, snippet };
   });
   return { group, posts };
