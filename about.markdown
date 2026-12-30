@@ -18,7 +18,7 @@ permalink: /about/
 
 不是二次元但我喜欢[玉子](https://zh.wikipedia.org/wiki/玉子市場)，也是超级可爱的口牙。
 
-![玉子](/assets/images/TamakoMaketto.JPG)
+[![玉子](/assets/images/TamakoMaketto.JPG){:width="50%"}](https://www.pixiv.net/artworks/60940422)
 
 ## Code
 
